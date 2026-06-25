@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xiaoyue HUANG — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <style>
+    /* ─── FONTS ─── */
+    @font-face {
+      font-family: 'Geist Sans';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.2.2/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Geist Mono';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.2.2/dist/fonts/geist-mono/GeistMono-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Departure Mono';
+      src: url('https://cdn.jsdelivr.net/gh/sensatype/DepartureMono@main/fonts/DepartureMono-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ─── VARIABLES ─── */
+    :root {
+      --bg-primary: #000000;
+      --bg-card: #0a0a0a;
+      --text-primary: #ffffff;
+      --text-secondary: #aaaaaa;
+      --text-muted: #666666;
+      --border: rgba(255,255,255,0.12);
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+    body {
+      font-family: 'Geist Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── CUSTOM CURSOR ─── */
+    #cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, border 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #cursor .cursor-text {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    #cursor.cursor-link {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.08);
+    }
+    #cursor.cursor-link .cursor-text {
+      opacity: 1;
+    }
+
+    /* ─── LANGUAGE TOGGLE ─── */
+    .lang-toggle {
+      position: fixed;
+      top: 32px;
+      right: 40px;
+      z-index: 100;
+      font-family: 'Geist Sans', sans-serif;
+      font-size: 0.75rem;
+      display: flex;
+      gap: 8px;
+    }
+    .lang-toggle button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: inherit;
+      cursor: none;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .lang-toggle button:hover,
+    .lang-toggle button.active {
+      color: var(--text-primary);
+    }
+    .lang-toggle .divider {
+      color: var(--text-muted);
+    }
+
+    /* ─── NAVIGATION ─── */
+    .main-nav {
+      position: fixed;
+      bottom: 48px;
+      left: 40px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nav-link {
+      font-family: 'Geist Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: #888888;
+      position: relative;
+      display: inline-block;
+      transition: color 0.3s;
+      cursor: none;
+      width: fit-content;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #fff;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      position: relative;
+      width: 100%;
+      padding: 120px 64px;
+    }
+    .section-label {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 80px;
+    }
+    .section-label .zh { display: none; }
+
+    /* ─── HERO ─── */
+    #home {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0 120px 18vh 120px;
+      overflow: hidden;
+    }
+    .hero-video-bg {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42vw;
+      height: 65vh;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .hero-video-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroIn 0.8s ease-out 0.2s forwards;
+    }
+    .hero-name {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+    }
+    .hero-name .name-main {
+      font-size: 9rem;
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .hero-name .name-cn {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: #888888;
+      margin-top: 12px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      max-width: 900px;
+      margin: 0 auto;
+      padding-top: 160px;
+      padding-bottom: 160px;
+    }
+    .about-intro {
+      max-width: 680px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #cccccc;
+      margin-bottom: 120px;
+    }
+    .about-intro p {
+      margin-bottom: 1.5em;
+    }
+    .about-intro p:last-child {
+      margin-bottom: 0;
+    }
+    .pixel-highlight {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.95em;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      font-weight: 700;
+      background: rgba(255,255,255,0.1);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    /* Keyword Cloud */
+    .keyword-cloud-wrapper {
+      padding: 120px 0;
+      margin: 80px 0;
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .keyword-cloud-title {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: #888888;
+      margin-bottom: 60px;
+      text-align: left;
+      width: 100%;
+    }
+    .keyword-cloud {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      min-height: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 80px 40px;
+    }
+    .keyword-item {
+      position: relative;
+      font-weight: 600;
+      color: #ffffff;
+      transition: opacity 0.3s, filter 0.3s;
+      cursor: default;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .keyword-main {
+      display: block;
+    }
+    .keyword-subs {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      white-space: nowrap;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 10;
+      text-align: center;
+    }
+    .keyword-item:hover .keyword-subs {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .sub {
+      display: block;
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.75rem;
+      color: #aaaaaa;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .sub::before {
+      content: '|';
+      color: #444444;
+      margin-right: 8px;
+    }
+
+    /* Timeline */
+    .timeline-wrapper {
+      margin-top: 160px;
+    }
+    .timeline {
+      position: relative;
+      max-width: 680px;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .timeline-item:nth-child(1) { transition-delay: 0s; }
+    .timeline-item:nth-child(2) { transition-delay: 0.15s; }
+    .timeline-item:nth-child(3) { transition-delay: 0.3s; }
+    .timeline-dot {
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .timeline-dot.outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: transparent;
+    }
+    .timeline-dot.solid {
+      background: #ffffff;
+    }
+    .timeline-date {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.75rem;
+      color: #888888;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .timeline-institution {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .timeline-logo {
+      height: 16px;
+      width: auto;
+      opacity: 0.8;
+    }
+    .timeline-institution .zh-name {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      display: block;
+      width: 100%;
+      margin-top: 2px;
+    }
+    .timeline-role {
+      font-size: 0.9rem;
+      color: #aaaaaa;
+      margin-bottom: 4px;
+    }
+    .timeline-role .zh-role {
+      font-family: 'Noto Sans TC', sans-serif;
+      display: block;
+      margin-top: 2px;
+    }
+    .timeline-tags {
+      font-size: 0.8rem;
+      color: #888888;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .timeline-tags .zh-tags {
+      font-family: 'Noto Sans TC', sans-serif;
+      display: block;
+      margin-top: 2px;
+    }
+    .timeline-now {
+      font-size: 1.2rem;
+      color: #ffffff;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── SAMPLES OF WORK ─── */
+    #samples,
+    #brand-partnerships,
+    #projects {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Social Section Title */
+    .social-section-title {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 60px;
+    }
+
+    /* IG Accounts */
+    .ig-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 120px;
+    }
+    .ig-card {
+      text-align: center;
+    }
+    .ig-img {
+      background: transparent;
+      border-radius: 4px;
+      margin: 0 auto 32px;
+      max-width: 85%;
+      overflow: hidden;
+    }
+    .ig-img a {
+      display: block;
+      width: 100%;
+    }
+    .ig-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .ig-handle {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .ig-desc {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 24px;
+    }
+    .ig-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .ig-metric .number {
+      font-family: 'Departure Mono', monospace;
+      font-size: 2rem;
+      color: #fff;
+    }
+    .ig-metric .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #888;
+    }
+
+    /* Giveaway Row */
+    .giveaway-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+    .giveaway-item {
+      text-align: center;
+    }
+    .giveaway-img {
+      position: relative;
+      background: transparent;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      max-width: 90%;
+      cursor: none;
+    }
+    .giveaway-img a {
+      display: block;
+      width: 100%;
+    }
+    .giveaway-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .giveaway-img .hover-img {
+      display: none;
+    }
+    .giveaway-img:hover .base-img {
+      display: none;
+    }
+    .giveaway-img:hover .hover-img {
+      display: block;
+    }
+    .giveaway-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .giveaway-metric .number {
+      font-family: 'Departure Mono', monospace;
+      font-size: 1.8rem;
+      color: #fff;
+    }
+    .giveaway-metric .label {
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    /* ─── BRAND PARTNERSHIPS ─── */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .brand-card-label {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.7rem;
+      color: #888888;
+      margin-bottom: 16px;
+      letter-spacing: 0.04em;
+    }
+    .brand-card-img-link {
+      display: block;
+      width: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      cursor: none;
+    }
+    .brand-card-img-link img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .brand-card-footer {
+      border-top: 1px dotted rgba(255,255,255,0.3);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .brand-card-footer p {
+      font-size: 0.85rem;
+      color: #aaaaaa;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .brand-card-arrow {
+      font-size: 1.2rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    /* ─── PROJECTS ─── */
+    .project {
+      margin-bottom: 160px;
+    }
+    .project-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--bg-card);
+      border-radius: 4px;
+      margin-bottom: 48px;
+      overflow: hidden;
+    }
+    .project-img a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: none;
+    }
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .project-meta {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.75rem;
+      color: #aaaaaa;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      gap: 24px;
+    }
+    .project-header-text {
+      flex: 1;
+    }
+    .project-brand {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #888;
+      margin-bottom: 4px;
+    }
+    .project-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .project-product-img {
+      height: 6.25rem;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .project-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 32px;
+    }
+    .project-metrics {
+      display: flex;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .metric-value {
+      font-family: 'Departure Mono', monospace;
+      font-size: 3rem;
+      color: #fff;
+      line-height: 1;
+    }
+    .metric-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #888;
+    }
+    .project-zh {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.95rem;
+      color: #888;
+      line-height: 1.7;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      max-width: 640px;
+    }
+
+    /* Project Detail Grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 64px;
+      margin-top: 40px;
+    }
+    .detail-grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .detail-card-img {
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: var(--bg-card);
+    }
+    .detail-card-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .detail-card-footer {
+      border-top: 1px dotted rgba(255,255,255,0.3);
+      padding-top: 16px;
+    }
+    .detail-card-footer p {
+      font-size: 0.85rem;
+      color: #aaaaaa;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      padding-bottom: 80px;
+    }
+    .contact-title {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .contact-sub {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 1.2rem;
+      color: #888;
+      margin-bottom: 48px;
+    }
+    .contact-email {
+      font-size: 1.5rem;
+      color: #fff;
+      display: inline-block;
+      position: relative;
+      margin-bottom: 16px;
+      cursor: none;
+    }
+    .contact-email::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: #fff;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+    .contact-email:hover::after {
+      transform: scaleX(1);
+    }
+    .contact-phone {
+      font-size: 1rem;
+      color: #888;
+      font-family: 'Departure Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-copy {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.65rem;
+      color: #888;
+      letter-spacing: 0.04em;
+    }
+    .back-to-top {
+      font-family: 'Departure Mono', monospace;
+      font-size: 0.65rem;
+      color: #888;
+      letter-spacing: 0.04em;
+      cursor: none;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+    }
+    .back-to-top:hover {
+      color: #fff;
+    }
+
+    /* ─── ENTRANCE ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heroIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1199px) {
+      section { padding: 100px 40px; }
+      #home { padding: 0 60px 18vh 60px; }
+      .hero-video-bg { width: 50vw; height: 50vh; }
+      .hero-name .name-main { font-size: 6rem; }
+      .hero-name .name-cn { font-size: 1.5rem; }
+    }
+    @media (max-width: 767px) {
+      body { cursor: auto; }
+      #cursor { display: none; }
+      section { padding: 80px 24px; }
+      #home { padding: 0 24px; justify-content: center; align-items: center; }
+      .hero-video-bg { width: 70vw; height: 40vh; top: 15%; transform: none; left: 50%; margin-left: -35vw; }
+      .main-nav {
+        bottom: 0;
+        left: 0;
+        right: 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+        padding: 16px 0;
+        background: rgba(0,0,0,0.85);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+      }
+      .lang-toggle { top: 16px; right: 20px; }
+      .hero-inner {
+        text-align: center;
+      }
+      .hero-name { text-align: center; }
+      .hero-name .name-main { font-size: 3.5rem; }
+      .hero-name .name-cn { font-size: 1.2rem; }
+      .keyword-cloud { min-height: auto; gap: 64px 20px; }
+      .keyword-item { transform: none !important; }
+      .ig-row { grid-template-columns: 1fr; }
+      .giveaway-row { grid-template-columns: 1fr; }
+      .brand-grid { grid-template-columns: 1fr; gap: 48px; }
+      .project-metrics {
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .metric-value { font-size: 2rem; }
+      .project-title { font-size: 1.8rem; }
+      .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .project-product-img {
+        height: 3.5rem;
+      }
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-grid-2 { grid-template-columns: 1fr; }
+      .contact-title { font-size: 2rem; }
+      footer {
+        padding: 24px;
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"><span class="cursor-text"></span></div>
+
+  <!-- Language Toggle -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <span class="divider">/</span>
+    <button class="lang-btn" data-lang="zh">中文</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <a href="#home" class="nav-link active" data-en="Home" data-zh="首頁">Home</a>
+    <a href="#about" class="nav-link" data-en="About" data-zh="關於">About</a>
+    <a href="#samples" class="nav-link" data-en="Samples of Work" data-zh="工作案例">Samples of Work</a>
+    <a href="#projects" class="nav-link" data-en="Projects" data-zh="核心項目">Projects</a>
+    <a href="#contact" class="nav-link" data-en="Contact" data-zh="聯繫">Contact</a>
+  </nav>
+
+  <!-- 02 HERO -->
+  <section id="home">
+    <div class="hero-video-bg" aria-hidden="true">
+      <video autoplay muted loop playsinline>
+        <source src="../Portfolio照片:视频素材/封面视频.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-name">
+        <div class="name-main">XIAOYUE<br>HUANG</div>
+        <div class="name-cn">黃曉月</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ABOUT -->
+  <section id="about">
+    <div class="section-label">
+      <span class="en">[ABOUT]</span>
+      <span class="zh">[關於]</span>
+    </div>
+
+    <!-- Part A: Intro -->
+    <div class="about-intro reveal">
+      <p>
+        <span class="en-content">I'm Xiaoyue — a marketer who believes good strategy comes from understanding people, not just data dashboards.</span>
+      </p>
+      <p>
+        <span class="en-content">I spent the last two years helping brands grow across <span class="pixel-highlight">international markets</span>, managing <span class="pixel-highlight">global social media accounts</span>, building the Australian market from the ground up, and supporting Kickstarter <span class="pixel-highlight">campaigns</span> that raised $300K+. Along the way I learned that the best marketing doesn't feel like marketing at all, but feels like something worth paying attention to.</span>
+        <span class="zh-content" style="display:none">我是曉月，一名相信好策略來自對人的理解，而不只是數據報表的營銷人。<br><br>過去兩年，我參與品牌在不同海外市場的成長，負責全球社交媒體帳號營運、從零開始拓展澳洲市場，也協助推動募資金額超過 30 萬美元的 Kickstarter 專案。<br><br>在這段過程中，我逐漸體會到，好的營銷並非單純追求曝光，而是創造能夠吸引受眾注意、引發共鳴，留下深刻印象的內容。</span>
+      </p>
+    </div>
+
+    <!-- Part B: Keyword Cloud -->
+    <div class="keyword-cloud-wrapper reveal">
+      <div class="keyword-cloud-title i18n" data-en="[SKILLS]" data-zh="[技能]">[SKILLS]</div>
+      <div class="keyword-cloud">
+        <div class="keyword-item" style="font-size: 2.5rem;">
+          <span class="keyword-main i18n" data-en="ai design" data-zh="AI 設計">ai design</span>
+          <div class="keyword-subs">
+            <span class="sub i18n" data-en="Claude Code" data-zh="Claude Code">Claude Code</span>
+            <span class="sub i18n" data-en="Codex" data-zh="Codex">Codex</span>
+            <span class="sub i18n" data-en="AIGC" data-zh="AIGC">AIGC</span>
+          </div>
+        </div>
+        <div class="keyword-item" style="font-size: 2.5rem;">
+          <span class="keyword-main i18n" data-en="campaign" data-zh="活動策劃">campaign</span>
+          <div class="keyword-subs">
+            <span class="sub i18n" data-en="Crowdfunding" data-zh="眾籌">Crowdfunding</span>
+            <span class="sub i18n" data-en="Brand Campaign" data-zh="品牌活動">Brand Campaign</span>
+          </div>
+        </div>
+        <div class="keyword-item" style="font-size: 2.5rem;">
+          <span class="keyword-main i18n" data-en="strategy" data-zh="營銷策略">strategy</span>
+          <div class="keyword-subs">
+            <span class="sub i18n" data-en="Content" data-zh="內容營銷">Content</span>
+            <span class="sub i18n" data-en="Social Media" data-zh="社媒營銷">Social Media</span>
+          </div>
+        </div>
+        <div class="keyword-item" style="font-size: 2.5rem;">
+          <span class="keyword-main i18n" data-en="analytics" data-zh="數據分析">analytics</span>
+          <div class="keyword-subs">
+            <span class="sub i18n" data-en="Google Analytics" data-zh="Google Analytics">Google Analytics</span>
+            <span class="sub i18n" data-en="Meta Business Suite" data-zh="Meta Business Suite">Meta Business Suite</span>
+            <span class="sub i18n" data-en="Meta Ads" data-zh="Meta Ads">Meta Ads</span>
+            <span class="sub i18n" data-en="Excel" data-zh="Excel">Excel</span>
+          </div>
+        </div>
+        <div class="keyword-item" style="font-size: 2.5rem;">
+          <span class="keyword-main i18n" data-en="research" data-zh="市場研究">research</span>
+          <div class="keyword-subs">
+            <span class="sub i18n" data-en="Market Research" data-zh="市場調查">Market Research</span>
+            <span class="sub i18n" data-en="Competitor Research" data-zh="競品分析">Competitor Research</span>
+          </div>
+        </div>
+        <div class="keyword-item" style="font-size: 2.5rem;">
+          <span class="keyword-main i18n" data-en="event" data-zh="活動企劃">event</span>
+          <div class="keyword-subs">
+            <span class="sub i18n" data-en="Offline & Online" data-zh="線上線下">Offline & Online</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part C: Timeline -->
+    <div class="timeline-wrapper reveal">
+      <div class="section-label" style="margin-bottom: 48px;">
+        <span class="en">[ TIMELINE ]</span>
+        <span class="zh">[ 時間線 ]</span>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot outline"></div>
+          <div class="timeline-date">2024.06 — 2024.11</div>
+          <div class="timeline-institution">
+            Messe Muenchen Shanghai
+            <img src="../Portfolio照片:视频素材/logo_mm.png" class="timeline-logo" alt="MM">
+            <span class="zh-name">慕尼黑展覽（上海）有限公司</span>
+          </div>
+          <div class="timeline-role">
+            <span class="en-role">Marketing Intern</span>
+            <span class="zh-role">市場營銷實習生</span>
+          </div>
+          <div class="timeline-tags">
+            <span class="en-tags">B2B Content Marketing · Exhibition Promotion</span>
+            <span class="zh-tags">B2B 內容營銷 · 展會推廣</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot outline"></div>
+          <div class="timeline-date">2024.12 — 2026.04</div>
+          <div class="timeline-institution">
+            PGYTECH Co., Ltd.
+            <img src="../Portfolio照片:视频素材/logo_pgytech.png" class="timeline-logo" alt="PGYTECH">
+            <span class="zh-name">崑山蒲公英智能科技有限公司</span>
+          </div>
+          <div class="timeline-role">
+            <span class="en-role">Overseas Brand Marketing</span>
+            <span class="zh-role">海外品牌營銷</span>
+          </div>
+          <div class="timeline-tags">
+            <span class="en-tags">Social Media Growth · Brand Partnerships · KOL Ecosystem · Integrated Campaigns</span>
+            <span class="zh-tags">社媒增長 · 品牌合作 · KOL 生態 · 整合營銷</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot solid"></div>
+          <div class="timeline-now">...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SAMPLES: Social Media Growth -->
+  <section id="samples">
+    <div class="section-label">
+      <span class="en">[SAMPLES OF WORK]</span>
+      <span class="zh">[工作案例]</span>
+    </div>
+
+    <!-- Section A: IG Accounts -->
+    <div class="reveal">
+      <div class="social-section-title i18n" data-en="SOCIAL ACCOUNTS GROWTH" data-zh="社交媒體增長">SOCIAL ACCOUNTS GROWTH</div>
+      <div class="ig-row">
+        <div class="ig-card">
+          <div class="ig-img">
+            <a href="https://www.instagram.com/pgytechglobal/" target="_blank" rel="noopener noreferrer">
+              <img src="../Portfolio照片:视频素材/01.png" alt="@pgytech_global">
+            </a>
+          </div>
+          <div class="ig-handle">@pgytech_global</div>
+          <div class="ig-desc i18n" data-en="Global Account" data-zh="全球賬號">Global Account</div>
+          <div class="ig-metric">
+            <span class="number">72k-100k</span>
+            <span class="label i18n" data-en="FOLLOWER GROWTH" data-zh="粉絲增長">FOLLOWER GROWTH</span>
+          </div>
+        </div>
+        <div class="ig-card">
+          <div class="ig-img">
+            <a href="https://www.instagram.com/pgytech.anz/" target="_blank" rel="noopener noreferrer">
+              <img src="../Portfolio照片:视频素材/02.png" alt="@pgytech.anz">
+            </a>
+          </div>
+          <div class="ig-handle">@pgytech.anz</div>
+          <div class="ig-desc i18n" data-en="Australian Account" data-zh="澳洲賬號">Australian Account</div>
+          <div style="display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;">
+            <div class="ig-metric">
+              <span class="number">90%+</span>
+              <span class="label i18n" data-en="3-MONTH GROWTH" data-zh="三個月增長">3-MONTH GROWTH</span>
+            </div>
+            <div class="ig-metric">
+              <span class="number">4.67%</span>
+              <span class="label i18n" data-en="AVG ENGAGEMENT" data-zh="平均互動率">AVG ENGAGEMENT</span>
+            </div>
+            <div class="ig-metric">
+              <span class="number">45%</span>
+              <span class="label i18n" data-en="LATEST MONTH" data-zh="最近一個月">LATEST MONTH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section B: Giveaway -->
+    <div class="giveaway-row reveal">
+      <div class="giveaway-item">
+        <div class="giveaway-img">
+          <a href="https://www.instagram.com/p/DUz0NiEkgVS/" target="_blank" rel="noopener noreferrer">
+            <img class="base-img" src="../Portfolio照片:视频素材/03.1.png" alt="">
+            <img class="hover-img" src="../Portfolio照片:视频素材/03.2.png" alt="">
+          </a>
+        </div>
+        <div class="giveaway-metric">
+          <span class="number">900+</span>
+          <span class="label i18n" data-en="new followers" data-zh="新增粉絲">new followers</span>
+        </div>
+      </div>
+      <div class="giveaway-item">
+        <div class="giveaway-img">
+          <a href="https://www.instagram.com/p/DQYWWXhkm1A/" target="_blank" rel="noopener noreferrer">
+            <img class="base-img" src="../Portfolio照片:视频素材/04.1.png" alt="">
+            <img class="hover-img" src="../Portfolio照片:视频素材/04.2.png" alt="">
+          </a>
+        </div>
+        <div class="giveaway-metric">
+          <span class="number">500+</span>
+          <span class="label i18n" data-en="new followers" data-zh="新增粉絲">new followers</span>
+        </div>
+      </div>
+      <div class="giveaway-item">
+        <div class="giveaway-img">
+          <a href="https://www.instagram.com/p/DPQ4RCNkuul/?img_index=1" target="_blank" rel="noopener noreferrer">
+            <img class="base-img" src="../Portfolio照片:视频素材/05.1.png" alt="">
+            <img class="hover-img" src="../Portfolio照片:视频素材/05.2.png" alt="">
+          </a>
+        </div>
+        <div class="giveaway-metric">
+          <span class="number">400+</span>
+          <span class="label i18n" data-en="new followers" data-zh="新增粉絲">new followers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 SAMPLES: Brand Partnerships -->
+  <section id="brand-partnerships">
+    <div class="section-label">
+      <span class="en">[SAMPLES OF WORK]</span>
+      <span class="zh">[品牌合作]</span>
+    </div>
+
+    <div class="social-section-title i18n" data-en="STRATEGIC BRAND PARTNERSHIPS" data-zh="品牌戰略合作">STRATEGIC BRAND PARTNERSHIPS</div>
+    <div class="brand-grid reveal">
+      <div class="brand-card">
+        <div class="brand-card-label">RICOH GR SPACE</div>
+        <a href="https://www.instagram.com/p/DVsh5lmjKRM/" target="_blank" rel="noopener noreferrer" class="brand-card-img-link">
+          <img src="../Portfolio照片:视频素材/06.1.png" alt="International Women's Day Event">
+        </a>
+        <div class="brand-card-footer">
+          <p class="i18n" data-en="2026 International Women's Day Event at GR SPACE." data-zh="2026 年 GR SPACE 國際婦女節活動。">2026 International Women's Day Event at GR SPACE.</p>
+        </div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-card-label">RICOH GR SPACE</div>
+        <a href="https://www.instagram.com/p/DWAcV6Qgfnq/" target="_blank" rel="noopener noreferrer" class="brand-card-img-link">
+          <img src="../Portfolio照片:视频素材/06.2.jpg" alt="Product placement in Ricoh GR Space Brisbane">
+        </a>
+        <div class="brand-card-footer">
+          <p class="i18n" data-en="Product placement in Ricoh GR Space Brisbane." data-zh="產品入駐 Ricoh GR Space 布里斯本展廳。">Product placement in Ricoh GR Space Brisbane.</p>
+        </div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-card-label">RICOH AUSTRALIA</div>
+        <a href="https://pentax.com.au/accessories/bags" target="_blank" rel="noopener noreferrer" class="brand-card-img-link">
+          <img src="../Portfolio照片:视频素材/06.3.png" alt="Product featured on Ricoh Australia official channels">
+        </a>
+        <div class="brand-card-footer">
+          <p class="i18n" data-en="Product featured on Ricoh Australia official channels." data-zh="產品上線 Ricoh Australia 官方渠道。">Product featured on Ricoh Australia official channels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 PROJECTS -->
+  <section id="projects">
+    <div class="section-label">
+      <span class="en">[PROJECTS]</span>
+      <span class="zh">[核心項目]</span>
+    </div>
+
+    <!-- Project 01 -->
+    <div class="project reveal">
+      <div class="project-img">
+        <a href="https://www.kickstarter.com/projects/enroad/enroad-nomadix-pro-roof-box" target="_blank" rel="noopener noreferrer">
+          <img src="../Portfolio照片:视频素材/08.png" alt="Nomadix Pro Roof Box">
+        </a>
+      </div>
+      <div class="project-meta i18n" data-en="[PROJECT 01] · KICKSTARTER · 2024–2025" data-zh="[項目 01] · KICKSTARTER · 2024–2025">[PROJECT 01] · KICKSTARTER · 2024–2025</div>
+      <div class="project-header">
+        <div class="project-header-text">
+          <div class="project-brand">ENROAD</div>
+          <div class="project-title">NOMADIX PRO ROOF BOX</div>
+        </div>
+        <img src="../Portfolio照片:视频素材/product_nomadix.png" class="project-product-img" alt="Nomadix Product">
+      </div>
+      <div class="project-divider"></div>
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-value counter" data-count="117" data-prefix="$" data-suffix="K+">$0K+</span>
+          <span class="metric-label i18n" data-en="Raised" data-zh="募資金額">Raised</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value counter" data-count="115" data-prefix="" data-suffix="">0</span>
+          <span class="metric-label i18n" data-en="Backers" data-zh="支持者">Backers</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value counter" data-count="1500" data-prefix="" data-suffix="+">0+</span>
+          <span class="metric-label i18n" data-en="Community Members" data-zh="社群成員">Community Members</span>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-card">
+          <div class="detail-card-img">
+            <img src="../../../../../Desktop/截屏2026-06-24 18.12.10.png" alt="">
+          </div>
+          <div class="detail-card-footer">
+            <p class="i18n" data-en="End-to-end growth marketing across influencer, community, content, and cross-channel execution, CPL reduced by 40%." data-zh="負責全週期增長營銷，涵蓋 KOL 合作、社群運營、內容策劃及跨渠道執行，CPL 降低 40%。">End-to-end growth marketing across influencer, community, content, and cross-channel execution, CPL reduced by 40%.</p>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-img">
+            <img src="../../../../../Desktop/1080 5.jpg" alt="">
+          </div>
+          <div class="detail-card-footer">
+            <p class="i18n" data-en="Cross-channel creative asset planning and optimization." data-zh="跨渠道創意素材策劃及優化。">Cross-channel creative asset planning and optimization.</p>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-img">
+            <img src="../../../../../Desktop/480329636_122117129930644852_1269022773797195661_n.jpeg" alt="">
+          </div>
+          <div class="detail-card-footer">
+            <p class="i18n" data-en="2 Facebook livestreams — 40% final-stage conversion boost." data-zh="2 場 Facebook 直播，最終階段轉化率提升 40%。">2 Facebook livestreams — 40% final-stage conversion boost.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 02 -->
+    <div class="project reveal">
+      <div class="project-img">
+        <a href="https://www.kickstarter.com/projects/pgytech/pgytech-retrova-vintage-imaging-kit" target="_blank" rel="noopener noreferrer">
+          <img src="../Portfolio照片:视频素材/07.png" alt="Retrova Vintage Imaging Kit">
+        </a>
+      </div>
+      <div class="project-meta i18n" data-en="[PROJECT 02] · KICKSTARTER · 2025–2026" data-zh="[項目 02] · KICKSTARTER · 2025–2026">[PROJECT 02] · KICKSTARTER · 2025–2026</div>
+      <div class="project-header">
+        <div class="project-header-text">
+          <div class="project-brand">PGYTECH</div>
+          <div class="project-title">RETROVA VINTAGE IMAGING KIT</div>
+        </div>
+        <img src="../Portfolio照片:视频素材/product_retrova.png" class="project-product-img" alt="Retrova Product">
+      </div>
+      <div class="project-divider"></div>
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-value counter" data-count="187" data-prefix="$" data-suffix="K+">$0K+</span>
+          <span class="metric-label i18n" data-en="Raised" data-zh="募資金額">Raised</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value counter" data-count="1000" data-prefix="" data-suffix="+">0+</span>
+          <span class="metric-label i18n" data-en="Backers" data-zh="支持者">Backers</span>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-card">
+          <div class="detail-card-img">
+            <img src="../Portfolio照片:视频素材/07.3.jpg" alt="">
+          </div>
+          <div class="detail-card-footer">
+            <p class="i18n" data-en="Led EDM strategy and integrated marketing content planning." data-zh="主導 EDM 策略及整合營銷內容策劃。">Led EDM strategy and integrated marketing content planning.</p>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-img">
+            <img src="../Portfolio照片:视频素材/07.1.jpg" alt="">
+          </div>
+          <div class="detail-card-footer">
+            <p class="i18n" data-en="EDM open rate increased from 20.8% → 54.25%." data-zh="EDM 打開率從 20.8% 提升至 54.25%。">EDM open rate increased from 20.8% → 54.25%.</p>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-card-img">
+            <img src="../../../../../Desktop/信息/PGYTECH/众筹/复古套装推广物料/成品/2026.2.19-产品：倍镜拍摄对比/Frame 1524494(1).jpg" alt="">
+          </div>
+          <div class="detail-card-footer">
+            <p class="i18n" data-en="Community-driven messaging optimization." data-zh="基於社群反饋優化訊息傳達。">Community-driven messaging optimization.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CONTACT -->
+  <section id="contact">
+    <div class="section-label">
+      <span class="en">[CONTACT]</span>
+      <span class="zh">[聯繫]</span>
+    </div>
+    <div class="reveal">
+      <div class="contact-title i18n" data-en="Let's Work Together" data-zh="期待與你合作">Let's Work Together</div>
+      <a href="mailto:xiaoyuehuang0423@outlook.com" class="contact-email">xiaoyuehuang0423@outlook.com</a>
+      <div class="contact-phone">(852) 9473 5967</div>
+    </div>
+  </section>
+
+  <!-- 08 FOOTER -->
+  <footer>
+    <div class="footer-copy">© 2026 XIAOYUE HUANG</div>
+    <button class="back-to-top" onclick="scrollToTop()">BACK TO TOP ↑</button>
+  </footer>
+
+  <script>
+    /* ─── LENIS SMOOTH SCROLL ─── */
+    let lenis;
+    if (typeof Lenis !== 'undefined') {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    const cursor = document.getElementById('cursor');
+    const cursorText = cursor.querySelector('.cursor-text');
+    let cursorX = 0, cursorY = 0;
+    let targetX = 0, targetY = 0;
+    const isTouchDevice = window.matchMedia('(max-width: 767px)').matches;
+
+    if (!isTouchDevice) {
+      document.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      });
+
+      function animateCursor() {
+        const spring = 0.15;
+        cursorX += (targetX - cursorX) * spring;
+        cursorY += (targetY - cursorY) * spring;
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target;
+        if (target.closest('a, button, .clickable, .nav-link, .contact-email, .back-to-top')) {
+          cursor.classList.add('cursor-link');
+          cursorText.textContent = 'OPEN';
+        } else {
+          cursor.classList.remove('cursor-link');
+          cursorText.textContent = '';
+        }
+      });
+    }
+
+    /* ─── LANGUAGE SWITCH ─── */
+    let currentLang = 'en';
+    const langBtns = document.querySelectorAll('.lang-btn');
+
+    function updateLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'en';
+
+      langBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      // i18n text elements
+      document.querySelectorAll('.i18n').forEach(el => {
+        const text = el.dataset[lang];
+        if (text) el.textContent = text;
+      });
+
+      // nav links
+      document.querySelectorAll('.nav-link').forEach(el => {
+        const text = el.dataset[lang];
+        if (text) el.textContent = text;
+      });
+
+      // section labels
+      document.querySelectorAll('.section-label').forEach(el => {
+        const en = el.querySelector('.en');
+        const zh = el.querySelector('.zh');
+        if (en) en.style.display = lang === 'en' ? 'inline' : 'none';
+        if (zh) zh.style.display = lang === 'zh' ? 'inline' : 'none';
+      });
+
+      // about intro paragraphs
+      document.querySelectorAll('.about-intro p').forEach(p => {
+        const en = p.querySelector('.en-content');
+        const zh = p.querySelector('.zh-content');
+        if (en) en.style.display = lang === 'en' ? 'inline' : 'none';
+        if (zh) zh.style.display = lang === 'zh' ? 'inline' : 'none';
+      });
+
+      // brand title
+      document.querySelectorAll('.brand-title').forEach(el => {
+        const text = el.dataset[lang];
+        if (text) el.childNodes[0].textContent = text;
+      });
+
+      // brand desc paragraphs
+      document.querySelectorAll('.brand-desc p').forEach(el => {
+        const text = el.dataset[lang];
+        if (text) el.textContent = text;
+      });
+
+      // contact title
+      const contactTitle = document.querySelector('.contact-title');
+      if (contactTitle) {
+        const text = contactTitle.dataset[lang];
+        if (text) contactTitle.textContent = text;
+      }
+
+      // contact sub
+      const contactSub = document.querySelector('.contact-sub');
+      if (contactSub) {
+        contactSub.style.display = lang === 'zh' ? 'block' : 'none';
+      }
+
+      // timeline zh elements
+      document.querySelectorAll('.zh-name, .zh-role, .zh-tags').forEach(el => {
+        el.style.display = lang === 'zh' ? 'block' : 'none';
+      });
+
+      // timeline en elements (hidden in zh mode)
+      document.querySelectorAll('.en-role, .en-tags').forEach(el => {
+        el.style.display = lang === 'zh' ? 'none' : 'inline';
+      });
+
+      // project zh
+      document.querySelectorAll('.project-zh').forEach(el => {
+        el.style.display = lang === 'zh' ? 'block' : 'none';
+      });
+
+      // ig labels
+      document.querySelectorAll('.ig-desc').forEach(el => {
+        const text = el.dataset[lang];
+        if (text) el.textContent = text;
+      });
+    }
+
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => updateLanguage(btn.dataset.lang));
+    });
+
+    // Initialize: hide zh elements
+    document.querySelectorAll('.zh, .zh-name, .zh-role, .zh-tags, .project-zh, .contact-sub, .zh-content').forEach(el => {
+      el.style.display = 'none';
+    });
+
+    /* ─── SMOOTH NAV SCROLL ─── */
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          if (lenis) {
+            lenis.scrollTo(target, { offset: 0 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    /* ─── NAV ACTIVE STATE ─── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    /* ─── REVEAL ON SCROLL ─── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ─── TIMELINE REVEAL ─── */
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.timeline-item').forEach((item, i) => {
+            setTimeout(() => item.classList.add('visible'), i * 150);
+          });
+          timelineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.timeline').forEach(el => timelineObserver.observe(el));
+
+    /* ─── KEYWORD CLOUD HOVER ─── */
+    const keywordItems = document.querySelectorAll('.keyword-item');
+    keywordItems.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        keywordItems.forEach(other => {
+          if (other !== item) {
+            other.style.opacity = '0.3';
+            other.style.filter = 'blur(2px)';
+          }
+        });
+      });
+      item.addEventListener('mouseleave', () => {
+        keywordItems.forEach(other => {
+          other.style.opacity = '1';
+          other.style.filter = 'none';
+        });
+      });
+    });
+
+    /* ─── COUNTER ANIMATION ─── */
+    function animateCounter(el, target, duration = 2000) {
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(target * easeOut);
+        let formatted = current.toLocaleString();
+        el.textContent = prefix + formatted + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+        else {
+          formatted = target.toLocaleString();
+          el.textContent = prefix + formatted + suffix;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          if (!isNaN(target)) {
+            animateCounter(el, target, 2000);
+          }
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    /* ─── BACK TO TOP ─── */
+    function scrollToTop() {
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.5 });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>
